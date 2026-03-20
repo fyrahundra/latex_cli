@@ -7,7 +7,12 @@ name = "latex_cli"
 version = "0.1.0"
 description = "A CLI tool to zip, compile LaTeX projects via API, and preview PDFs"
 authors = [
-    { name = "Your Name", email = "you@example.com" }
+    { name = "Jonathan" }
+]
+dependencies = [
+    "click",
+    "requests",
+    "PyPDF2"
 ]
 readme = "README.md"
 license = { text = "MIT" }
