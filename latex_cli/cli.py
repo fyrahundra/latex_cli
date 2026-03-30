@@ -7,6 +7,21 @@ import sys
 
 API_URL = "http://localhost:8080/compile"  # replace with your API endpoint
 
+
+EXCLUDED_EXTENSIONS = {
+    ".pdf",
+    ".aux",
+    ".log",
+    ".fls",
+    ".fdb_latexmk",
+    ".synctex.gz",
+}
+
+
+def should_include_file(file_name):
+    lowered = file_name.lower()
+    return not any(lowered.endswith(ext) for ext in EXCLUDED_EXTENSIONS)
+
 def compile_folder(folder_path):
     zip_path = f"{folder_path}.zip"
 
@@ -14,6 +29,8 @@ def compile_folder(folder_path):
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
         for root, _, files in os.walk(folder_path):
             for file in files:
+                if not should_include_file(file):
+                    continue
                 full_path = os.path.join(root, file)
                 rel_path = os.path.relpath(full_path, folder_path)
                 zipf.write(full_path, rel_path)
